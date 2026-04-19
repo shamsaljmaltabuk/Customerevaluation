@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - ملاحظات العملاء | شمس الجمال الشرقي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', system-ui, sans-serif;
+            background: #fef7f0;
+            padding: 30px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #f3e0cf, #f7e8db);
+            padding: 30px 25px;
+            border-radius: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .header h1 {
+            color: #a46d2e;
+            font-size: 32px;
+            margin-bottom: 8px;
+        }
+
+        .header p {
+            color: #b87a3c;
+            font-size: 16px;
+        }
+
+        .stats {
+            background: white;
+            border-radius: 60px;
+            display: inline-block;
+            padding: 8px 24px;
+            margin-top: 16px;
+            font-weight: bold;
+            color: #c27e3a;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        /* بطاقة الملاحظة */
+        .feedback-card {
+            background: white;
+            border-radius: 28px;
+            padding: 22px 25px;
+            margin-bottom: 18px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-right: 8px solid #e6bc8b;
+            transition: all 0.2s;
+        }
+
+        .feedback-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(0,0,0,0.1);
+        }
+
+        .feedback-rating {
+            display: inline-block;
+            background: #fcf3e8;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #b5651e;
+            margin-bottom: 12px;
+        }
+
+        .feedback-text {
+            font-size: 18px;
+            color: #3e2a21;
+            line-height: 1.5;
+            margin: 12px 0;
+            background: #fefaf5;
+            padding: 14px 18px;
+            border-radius: 24px;
+        }
+
+        .feedback-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            font-size: 13px;
+            color: #a77c52;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .delete-btn {
+            background: #fff0ea;
+            border: none;
+            padding: 8px 22px;
+            border-radius: 40px;
+            color: #c25a2c;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            font-size: 14px;
+        }
+
+        .delete-btn:hover {
+            background: #f7ddd2;
+            color: #a03d12;
+            transform: scale(0.96);
+        }
+
+        .empty-state {
+            text-align: center;
+            background: white;
+            padding: 60px 30px;
+            border-radius: 48px;
+            color: #bc8f62;
+        }
+
+        .empty-state span {
+            font-size: 64px;
+            display: block;
+            margin-bottom: 16px;
+        }
+
+        /* أزرار الإجراءات */
+        .action-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .refresh-btn, .clear-all-btn {
+            padding: 10px 24px;
+            border-radius: 50px;
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+            transition: 0.2s;
+        }
+
+        .refresh-btn {
+            background: #e9d9cd;
+            color: #8b5a34;
+        }
+
+        .clear-all-btn {
+            background: #f5e2d8;
+            color: #bc5a2c;
+        }
+
+        .refresh-btn:active, .clear-all-btn:active {
+            transform: scale(0.96);
+        }
+
+        hr {
+            margin: 20px 0;
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #f0e0d0, transparent);
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            color: #c29a6b;
+            font-size: 13px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📋 لوحة تحكم المدير</h1>
+        <p>شمس الجمال الشرقي – ملاحظات العملاء</p>
+        <div class="stats" id="feedbackCount">0 ملاحظة</div>
+    </div>
+
+    <div class="action-bar">
+        <button class="refresh-btn" id="refreshBtn">🔄 تحديث</button>
+        <button class="clear-all-btn" id="clearAllBtn">🗑️ حذف الكل</button>
+    </div>
+
+    <div id="feedbacksList">
+        <!-- سيتم عرض الملاحظات هنا -->
+        <div class="empty-state">
+            <span>📭</span>
+            <p>لا توجد ملاحظات حالياً</p>
+            <small>عندما يرسل العملاء ملاحظاتهم ستظهر هنا</small>
+        </div>
+    </div>
+    <div class="footer-note">
+        ✅ يمكنك حذف أي ملاحظة بشكل فردي أو حذف الكل<br>
+        ※ الملاحظات محفوظة في المتصفح (localStorage)
+    </div>
+</div>
+
+<script>
+    // مفتاح التخزين نفسه المستخدم في صفحة التقييم
+    const STORAGE_FEEDBACKS = 'shams_feedbacks_list';
+
+    // دالة لجلب الملاحظات
+    function getFeedbacks() {
+        const stored = localStorage.getItem(STORAGE_FEEDBACKS);
+        return stored ? JSON.parse(stored) : [];
+    }
+
+    // حفظ القائمة بعد التعديل
+    function saveFeedbacks(feedbacks) {
+        localStorage.setItem(STORAGE_FEEDBACKS, JSON.stringify(feedbacks));
+        renderFeedbacks(); // تحديث الواجهة
+    }
+
+    // حذف ملاحظة معينة
+    function deleteFeedback(id) {
+        let feedbacks = getFeedbacks();
+        feedbacks = feedbacks.filter(fb => fb.id !== id);
+        saveFeedbacks(feedbacks);
+    }
+
+    // حذف كل الملاحظات
+    function deleteAllFeedbacks() {
+        if (confirm('⚠️ هل أنت متأكد من حذف جميع ملاحظات العملاء؟ لا يمكن التراجع.')) {
+            saveFeedbacks([]);
+        }
+    }
+
+    // عرض الملاحظات في الصفحة
+    function renderFeedbacks() {
+        const feedbacks = getFeedbacks();
+        const container = document.getElementById('feedbacksList');
+        const countSpan = document.getElementById('feedbackCount');
+
+        // تحديث العداد
+        countSpan.innerText = feedbacks.length === 0 ? '📭 0 ملاحظة' : `📝 ${feedbacks.length} ملاحظة`;
+
+        if (feedbacks.length === 0) {
+            container.innerHTML = `
+                <div class="empty-state">
+                    <span>📭</span>
+                    <p>لا توجد ملاحظات حالياً</p>
+                    <small>عندما يرسل العملاء ملاحظاتهم ستظهر هنا</small>
+                </div>
+            `;
+            return;
+        }
+
+        // عرض الملاحظات (الأحدث أولاً)
+        const sorted = [...feedbacks].sort((a,b) => b.timestamp - a.timestamp);
+        container.innerHTML = sorted.map(fb => `
+            <div class="feedback-card" data-id="${fb.id}">
+                <div class="feedback-rating">
+                    ⭐ التقييم: ${fb.rating}
+                </div>
+                <div class="feedback-text">
+                    “ ${escapeHtml(fb.note)} ”
+                </div>
+                <div class="feedback-meta">
+                    <span>📅 ${fb.date || new Date(fb.timestamp).toLocaleString('ar-SA')}</span>
+                    <button class="delete-btn" data-id="${fb.id}">🗑️ حذف الملاحظة</button>
+                </div>
+            </div>
+        `).join('');
+
+        // إضافة مستمعات لأزرار الحذف
+        document.querySelectorAll('.delete-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.getAttribute('data-id'));
+                if (confirm('هل تريد حذف هذه الملاحظة؟')) {
+                    deleteFeedback(id);
+                }
+            });
+        });
+    }
+
+    // حماية من XSS بسيطة
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    // التحديث اليدوي
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+        renderFeedbacks();
+    });
+
+    document.getElementById('clearAllBtn').addEventListener('click', () => {
+        deleteAllFeedbacks();
+    });
+
+    // التحميل الأولي
+    renderFeedbacks();
+
+    // مراقبة التغييرات من التبويبات الأخرى (اختياري)
+    window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_FEEDBACKS) {
+            renderFeedbacks();
+        }
+    });
+</script>
+</body>
+</html>
